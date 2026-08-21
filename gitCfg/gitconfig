@@ -27,10 +27,9 @@
     curr-push = !"curr_push() { git push -u ${1:-origin} +HEAD:$(git-symbolic-ref --short HEAD); }; curr_push"
     propose = !git push -u origin +HEAD:$USER/$(git-symbolic-ref --short HEAD)
     unpropose = !git push origin +:$USER/$(git-symbolic-ref --short HEAD)
-    # br = branch -vv --sort=-committerdate
-    #br = !git for-each-ref --sort=-committerdate --format='%(refname:short)     %09 %(objectname:short)  %(committerdate:format:%Y-%m-%d)  %(contents:subject)' refs/heads/
     lo = !git lg @{upstream}..
     lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)%cn (%an)%Creset' --abbrev-commit --date=relative
+    cllg = !"changelog() { git log --pretty=format:'* %s' ${1:-origin/develop}..HEAD; }; changelog"
     search = !"search() { git branch -l | grep $@; }; search"
     store = !git branch garage/$(git-symbolic-ref --short HEAD)/archived_$(date +%Y_%m_%d)
     freeze = !git branch tmp/$(git-symbolic-ref --short HEAD)/archived_$(date +%Y-%m-%d__%H-%M)
@@ -39,6 +38,7 @@
     last = !"last_commits() { git lg ${@:2} -${1:-10}; }; last_commits"
     flush = !git add -A && git commit -m "flush" --no-verify && git reset --hard HEAD@{1}
     savepoint = !git commit -am "Savepoint"
+    wip = !git commit -am "wip"
     conflicts = !git diff --name-only --diff-filter=U
     # Showing the content of a commit but excluding automatic (non code) files which adding a lot of noise
     cshow = !"content_show() { git show $@ -- ':!Cargo.lock' ':!package-lock.json' ':!uv.lock'; }; content_show"
