@@ -55,7 +55,8 @@ export PATH=$HOME/bin:/usr/local/bin:$PATH
 #export RIPGREP_CONFIG_PATH="${HOME}/.ripgreprc"
 
 # FZF
-source_if_exist $HOME/.fzf.zsh
+which fzf > /dev/null && source <(fzf --zsh) || true
+
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
