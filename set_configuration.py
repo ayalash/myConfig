@@ -35,7 +35,10 @@ _CONFIGURATION_INFO_LIST = [
     ConfigurationInfo(f"{_SCRIPT_DIR}/vim/vim", "~/.vim"),
     ConfigurationInfo(f"{_SCRIPT_DIR}/pylintrc", "~/.pylintrc", create_by_default=False),
     ConfigurationInfo(f"{_SCRIPT_DIR}/screenrc", "~/.screenrc", create_by_default=False),
+    ConfigurationInfo(f"{_SCRIPT_DIR}/ruff.toml", "~/.config/ruff/ruff.toml", should_ensure_dir=True),
+    ConfigurationInfo(f"{_SCRIPT_DIR}/zellij/config.kdl", "~/.config/zellij/config.kdl", should_ensure_dir=True),
 ]
+
 
 def convert_to_path(path_str: str, /) -> Path:
     return Path(path_str).expanduser().absolute()
