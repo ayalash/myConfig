@@ -43,7 +43,7 @@ LESS='-R -n'
 alias ll='ls -alh'
 export LC_ALL=en_US.UTF-8
 export LANG=en_US.UTF-8
-source_if_exist() { [[ -s $1 ]] && source $1 || true}
+source_if_exist() { [[ -s $1 ]] && source $1 || true }
 
 source_if_exist $HOME/.darwin-zshrc
 source_if_exist $HOME/.work-zshrc
