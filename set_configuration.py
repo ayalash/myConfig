@@ -38,7 +38,9 @@ _CONFIGURATION_INFO_LIST = [
     ConfigurationInfo(f"{_SCRIPT_DIR}/screenrc", "~/.screenrc", create_by_default=False),
     ConfigurationInfo(f"{_SCRIPT_DIR}/ruff.toml", "~/.config/ruff/ruff.toml", should_ensure_dir=True),
     ConfigurationInfo(f"{_SCRIPT_DIR}/zellij/config.kdl", "~/.config/zellij/config.kdl", should_ensure_dir=True),
-    ConfigurationInfo(f"{_SCRIPT_DIR}/ghostty/config.ghostty", "~/.config/ghostty/config.ghostty", should_ensure_dir=True),
+    ConfigurationInfo(
+        f"{_SCRIPT_DIR}/ghostty/config.ghostty", "~/.config/ghostty/config.ghostty", should_ensure_dir=True
+    ),
 ]
 
 
@@ -49,8 +51,10 @@ def convert_to_path(path_str: str, /) -> Path:
 def show_error(err_msg: str):
     print(f"\tERROR: {err_msg}\n")
 
+
 class ScriptError(Exception):
     pass
+
 
 def set_link(cfg_info: ConfigurationInfo, dry_run: bool) -> None:
     config_path = convert_to_path(cfg_info.config_path)
@@ -85,7 +89,6 @@ def main() -> int:
     parser.add_argument("-n", "--dry-run", action="store_true", dest="dry_run", default=False)
     args = parser.parse_args()
 
-
     if _OS_TYPE_NAME not in ("darwin", "linux"):
         raise ScriptError(f"OS {_OS_TYPE_NAME.title()} is not supported")
 
@@ -107,7 +110,7 @@ def main() -> int:
     return 1
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     try:
         sys.exit(main())
     except ScriptError as e:
