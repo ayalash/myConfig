@@ -51,11 +51,34 @@ def show_error(err_msg: str):
 class ScriptError(Exception):
     pass
 
-def raise_error(err_msg: str):
-    raise ScriptError(err_msg)
+def set_link(cfg_info: ConfigurationInfo, dry_run: bool) -> None:
+    config_path = convert_to_path(cfg_info.config_path)
+    link_path = convert_to_path(cfg_info.link_path)
+
+    print(f"Creating link (ensure-dir: {cfg_info.should_ensure_dir}): {link_path} -> {config_path}")
+    if not os.path.exists(config_path):
+        raise ScriptError(f"{config_path} does not exist")
+
+    if link_path.exists():
+        if not link_path.is_symlink():
+            raise ScriptError("Cannot create symlink, Regular file exists")
+        curr_linked_path = os.readlink(link_path)
+        if curr_linked_path != str(config_path):
+            raise ScriptError(f"link exists, but not as expected ({curr_linked_path} != {config_path}")
+        print("\tLink already exists. skipping...")
+        return
+
+    if dry_run:
+        return
+    print("\tLink was created")
+    if cfg_info.should_ensure_dir:
+        dir_path = os.path.dirname(link_path)
+        print(f"\tEnsuring directory path: {dir_path}")
+        os.makedirs(dir_path, exist_ok=True)
+    os.symlink(config_path, link_path)
 
 
-def main():
+def main() -> int:
     parser = argparse.ArgumentParser(description="Set my configuration files")
     parser.add_argument("--all", action="store_true", dest="create_all", default=False)
     parser.add_argument("-n", "--dry-run", action="store_true", dest="dry_run", default=False)
@@ -64,37 +87,23 @@ def main():
 
     if _OS_TYPE_NAME not in ("darwin", "link"):
         raise ScriptError(f"OS {_OS_TYPE_NAME.title()} is not supported")
-    handle_err = show_error if args.dry_run else raise_error
 
+    failed_links = []
     for cfg_info in _CONFIGURATION_INFO_LIST:
-        config_path = convert_to_path(cfg_info.config_path)
-        link_path = convert_to_path(cfg_info.link_path)
-
         if (not cfg_info.create_by_default) and (not args.create_all):
             # Should skip this link because it should be created only when '--all' flag is passed
             continue
 
-        print(f"Creating link (ensure-dir: {cfg_info.should_ensure_dir}): {link_path} -> {config_path}")
-        if not os.path.exists(config_path):
-            handle_err(f"{config_path} does not exist")
+        try:
+            set_link(cfg_info, args.dry_run)
+        except (ScriptError, OSError) as e:
+            show_error(str(e))
+            failed_links.append(cfg_info.link_path)
 
-        if link_path.exists():
-            if not link_path.is_symlink():
-                handle_err("Cannot create symlink, Regular file exists")
-            else:
-                curr_linked_path = os.readlink(link_path)
-                if curr_linked_path != str(config_path):
-                    handle_err(f"link exists, but not as expected ({curr_linked_path} != {config_path}")
-                else:
-                    print("\tLink already exists. skipping...")
-        else:
-            if not args.dry_run:
-                print("\tLink was created")
-                if cfg_info.should_ensure_dir:
-                    dir_path = os.path.dirname(link_path)
-                    print(f"\tEnsuring directory path: {dir_path}")
-                    os.makedirs(dir_path, exist_ok=True)
-                os.symlink(config_path, link_path)
+    if not failed_links:
+        return 0
+    show_error(f"{len(failed_links)} link(s) failed: {', '.join(failed_links)}")
+    return 1
 
 
 if __name__ == '__main__':
