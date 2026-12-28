@@ -5,12 +5,13 @@ This script sets the configuration files for fast setup.
 The script should depend on buildin modules only, so no venv will be needed.
 """
 
+import argparse
 import os
 import platform
 import sys
-import argparse
-from typing import NamedTuple
 from pathlib import Path
+from typing import NamedTuple
+
 
 class ConfigurationInfo(NamedTuple):
     config_path: str
