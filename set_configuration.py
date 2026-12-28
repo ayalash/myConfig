@@ -85,7 +85,7 @@ def main() -> int:
     args = parser.parse_args()
 
 
-    if _OS_TYPE_NAME not in ("darwin", "link"):
+    if _OS_TYPE_NAME not in ("darwin", "linux"):
         raise ScriptError(f"OS {_OS_TYPE_NAME.title()} is not supported")
 
     failed_links = []
