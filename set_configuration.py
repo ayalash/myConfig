@@ -37,6 +37,7 @@ _CONFIGURATION_INFO_LIST = [
     ConfigurationInfo(f"{_SCRIPT_DIR}/screenrc", "~/.screenrc", create_by_default=False),
     ConfigurationInfo(f"{_SCRIPT_DIR}/ruff.toml", "~/.config/ruff/ruff.toml", should_ensure_dir=True),
     ConfigurationInfo(f"{_SCRIPT_DIR}/zellij/config.kdl", "~/.config/zellij/config.kdl", should_ensure_dir=True),
+    ConfigurationInfo(f"{_SCRIPT_DIR}/ghostty/config.ghostty", "~/.config/ghostty/config.ghostty", should_ensure_dir=True),
 ]
 
 
