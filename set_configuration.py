@@ -2,7 +2,7 @@
 
 """
 This script sets the configuration files for fast setup.
-The script should depend on buildin modules only, so no venv will be needed.
+The script should depend on builtin modules only, so no venv will be needed.
 """
 
 import argparse
